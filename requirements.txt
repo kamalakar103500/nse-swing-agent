@@ -1,0 +1,10 @@
+mcp>=1.26.0,<2.0.0
+google-genai>=2.34.0
+pydantic>=2.7.0
+pandas>=2.2.0
+numpy>=1.26.0
+yfinance>=0.2.50
+requests>=2.32.0
+streamlit>=1.40.0
+python-dotenv>=1.0.0
+tzdata>=2024.1
