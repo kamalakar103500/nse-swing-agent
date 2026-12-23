@@ -15,6 +15,26 @@ on:
         options:
           - auto
           - relaxed
+      universe:
+        description: "Universe to scan"
+        required: false
+        default: "combined"
+        type: choice
+        options:
+          - combined
+          - nifty500
+          - fno
+          - nifty200
+      max_per_sector:
+        description: "Max picks per sector (0 = unlimited)"
+        required: false
+        default: "2"
+        type: string
+      max_shortlist:
+        description: "Max total daily picks"
+        required: false
+        default: "12"
+        type: string
 
 permissions:
   contents: write
@@ -22,7 +42,7 @@ permissions:
 jobs:
   run-eod-agent:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -36,12 +56,15 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Restore cached NSE delivery Bhavcopy CSVs
+      - name: Restore cached NSE Bhavcopy & Universe CSVs
         uses: actions/cache@v4
         with:
-          path: data/bhavcopy_cache
-          key: nse-bhavcopy-${{ github.run_id }}
+          path: |
+            data/bhavcopy_cache
+            data/universe_cache
+          key: nse-data-${{ github.run_id }}
           restore-keys: |
+            nse-data-
             nse-bhavcopy-
 
       - name: Install Python dependencies
@@ -53,6 +76,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          SCAN_UNIVERSE: ${{ github.event.inputs.universe || vars.SCAN_UNIVERSE || 'combined' }}
+          MAX_PER_SECTOR: ${{ github.event.inputs.max_per_sector || vars.MAX_PER_SECTOR || '2' }}
+          MAX_SHORTLIST: ${{ github.event.inputs.max_shortlist || vars.MAX_SHORTLIST || '12' }}
+          MAX_FUND_CHECKS: ${{ vars.MAX_FUND_CHECKS || '45' }}
         run: |
           if [ "${{ github.event.inputs.mode }}" = "relaxed" ]; then
             python run_daily.py --relaxed --force

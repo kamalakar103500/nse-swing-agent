@@ -1,7 +1,10 @@
 """
 Step 2: Gemini AI Analyst Agent & Structured Swing Scorecard
-Uses the current google-genai Interactions API (client.interactions.create)
-with structured JSON output to rank Step 1 candidates for 15-20%+ swing momentum.
+Uses the google-genai Interactions API (client.interactions.create) with
+structured JSON output to rank Step 1 Nifty 500 + NSE F&O candidates.
+
+Preserves sector-cap metadata, universe tags (NIFTY500 / F&O), and liquidity
+metrics for Step 3 Streamlit dashboard display.
 
 Research & educational tool only -- not investment advice.
 """
@@ -11,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
@@ -28,27 +32,27 @@ except ImportError:
 IST = ZoneInfo("Asia/Kolkata")
 OUTPUT_DIR = Path("output")
 
-# Verified current free-tier Gemini models (late 2026) with fallback order
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
+# Verified active free-tier Gemini models (late 2026) with fallback order
+DEFAULT_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-3.8-flash").strip() or "gemini-3.8-flash"
 FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"]
 
 SYSTEM_PROMPT = """You are a disciplined Indian equity swing-trading research analyst.
-Your job is to evaluate shortlisted NSE Nifty 200 EOD candidates for potential 2-to-6 week upside momentum (12% to 20%+ target zone) using ONLY the quantitative data, delivery data, fundamentals, Nifty context, market breadth, and corporate action excerpts provided in the user input.
+Your job is to evaluate shortlisted NSE Nifty 500 and NSE F&O EOD candidates (already capped per sector for diversification) for potential 2-to-6 week upside momentum (12% to 20%+ target zone) using ONLY the quantitative data, delivery data, turnover/liquidity, universe tags, fundamentals, Nifty context, market breadth, and corporate action excerpts provided in the user input.
 
 Strict grounding rules:
 1. NEVER invent news, earnings dates, order wins, broker targets, or financial numbers that are not in the input.
 2. If a fundamental field is null/missing, explicitly mention "Verify on Screener.in" in key_risks.
-3. Use exact spot prices, EMAs, RSI, ATR%, volume/delivery ratios, and stop-loss reference prices from the input.
-4. Flag recent/upcoming splits, bonuses, dividends, or extreme RSI (>70) / wide stop risk (>8%) as risks.
+3. Use exact spot prices, EMAs, RSI, ATR%, volume/delivery ratios, 20D avg turnover (Cr), and stop-loss reference prices from the input.
+4. Flag recent/upcoming splits, bonuses, dividends, extreme RSI (>70), wide stop risk (>8%), or lower liquidity (20D avg turnover below 10 Cr) as risks.
 5. Be selective: assign A_HIGH only to clean high-conviction breakouts/coils with solid volume or delivery accumulation and supportive fundamentals. Weak/mixed setups go to B_WATCH; flawed/extended/red-flag setups go to C_AVOID.
-6. Include a concise, sober overall market_regime_summary using the NSE breadth and Nifty 1M/3M returns.
+6. Include a concise, sober overall market_regime_summary using the NSE breadth and Nifty 1M/3M returns. Mention if the shortlist is sparse or sector-diversified.
 7. Output must strictly follow the requested JSON schema. No guarantees of returns.
 """
 
 
 class StockScorecard(BaseModel):
     symbol: str = Field(description="Exact NSE symbol from input.")
-    sector: str = Field(description="Sector name from input.")
+    sector: str = Field(description="Sector name from input (sector_bucket or sector).")
     conviction_tier: Literal["A_HIGH", "B_WATCH", "C_AVOID"] = Field(
         description="A_HIGH for top clean setups, B_WATCH for secondary setups, C_AVOID for weak/flagged setups."
     )
@@ -83,7 +87,6 @@ def _build_fallback_report(shortlist_payload: dict[str, Any], reason: str) -> di
     cards: list[dict[str, Any]] = []
     for row in candidates:
         tech_s = int(round(min(100, max(0, float(row.get("tech_score", 50))))))
-        # Simple deterministic fundamental heuristic
         fund_pts = 50
         if (row.get("rev_growth_yoy_pct") or 0) >= 15:
             fund_pts += 15
@@ -102,15 +105,19 @@ def _build_fallback_report(shortlist_payload: dict[str, Any], reason: str) -> di
             risks.append(f"Extended RSI ({row.get('rsi14')}) -- watch for pullback")
         if (row.get("risk_to_stop_pct") or 0) >= 8:
             risks.append(f"Wide stop distance ({row.get('risk_to_stop_pct')}%)")
+        turnover = row.get("avg_turnover_20d_cr")
+        if turnover is not None and float(turnover) < 10.0:
+            risks.append(f"Moderate liquidity (20D avg turnover Rs {turnover} Cr)")
         if not risks:
             risks.append("Confirm live order book, earnings date & sector trend before entry")
 
         close_p = float(row.get("close", 0.0))
         pdh = float(row.get("pdh", close_p))
+        sector_label = row.get("sector_bucket") or row.get("sector") or "Unknown"
         cards.append(
             {
                 "symbol": row["symbol"],
-                "sector": row.get("sector", "Unknown"),
+                "sector": sector_label,
                 "conviction_tier": tier,
                 "setup_type": "20D Breakout" if row.get("breakout_20d") else "Near-High Coil",
                 "technical_score": tech_s,
@@ -136,6 +143,7 @@ def _build_fallback_report(shortlist_payload: dict[str, Any], reason: str) -> di
     return {
         "market_regime_summary": (
             f"Automated rule-based ranking ({reason}). "
+            f"Universe: {shortlist_payload.get('universe', 'NIFTY 200')}. "
             f"Scan mode: {shortlist_payload.get('mode')}. "
             f"Nifty 1M: {shortlist_payload.get('nifty50_context', {}).get('ret_1m', 0)}%, "
             f"3M: {shortlist_payload.get('nifty50_context', {}).get('ret_3m', 0)}%."
@@ -157,6 +165,7 @@ def _call_gemini(prompt_json: str) -> tuple[dict[str, Any], str]:
     last_err: Exception | None = None
 
     for model_id in models_to_try:
+        t0 = time.monotonic()
         try:
             print(f"[AI] Calling Gemini Interactions API using model '{model_id}'...")
             prompt_input = (
@@ -187,12 +196,17 @@ def _call_gemini(prompt_json: str) -> tuple[dict[str, Any], str]:
                     )
                 else:
                     raise
-            raw_text = interaction.output_text
+
+            raw_text = (interaction.output_text or "").strip()
             parsed = DailyAnalysisReport.model_validate_json(raw_text)
+            print(f"[AI] Success with '{model_id}' in {time.monotonic() - t0:.1f}s.")
             return parsed.model_dump(), model_id
         except Exception as exc:
             last_err = exc
-            print(f"[AI] Warning: model '{model_id}' failed ({exc}). Trying next fallback...")
+            print(
+                f"[AI] Warning: model '{model_id}' failed after {time.monotonic() - t0:.1f}s "
+                f"({type(exc).__name__}: {exc}). Trying next fallback..."
+            )
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
@@ -200,13 +214,21 @@ def _call_gemini(prompt_json: str) -> tuple[dict[str, Any], str]:
 def merge_scorecards_with_metrics(
     report_data: dict[str, Any], shortlist_payload: dict[str, Any]
 ) -> list[dict[str, Any]]:
-    """Attach raw quantitative metrics onto each AI scorecard for dashboard display."""
+    """Attach raw quantitative & universe/sector-cap metrics onto each AI scorecard."""
     raw_by_sym = {c["symbol"]: c for c in shortlist_payload.get("candidates", [])}
     merged: list[dict[str, Any]] = []
     for card in report_data.get("scorecards", []):
         sym = card["symbol"]
         metrics = raw_by_sym.get(sym, {})
-        merged.append({**metrics, **card})
+        combined = {**metrics, **card}
+        # Preserve deterministic Step 1 sector_bucket & universe tags for dashboard filters
+        if metrics.get("sector_bucket"):
+            combined["sector_bucket"] = metrics["sector_bucket"]
+        elif not combined.get("sector_bucket"):
+            combined["sector_bucket"] = combined.get("sector", "Unknown")
+        if metrics.get("universe_tags"):
+            combined["universe_tags"] = metrics["universe_tags"]
+        merged.append(combined)
     merged.sort(key=lambda x: x.get("combined_score", 0), reverse=True)
     return merged
 
@@ -229,7 +251,7 @@ def analyze_shortlist(
     if not candidates:
         ai_result = {
             "market_regime_summary": (
-                "No Nifty 200 stocks passed the momentum and fundamental filters today. "
+                "No stocks passed the momentum and fundamental filters today. "
                 "Sitting in cash or reducing swing exposure is often prudent during weak breadth."
             ),
             "risk_posture": "DEFENSIVE",
@@ -244,6 +266,11 @@ def analyze_shortlist(
         compact_input = {
             "run_date": run_date,
             "mode": shortlist_payload.get("mode"),
+            "universe": shortlist_payload.get("universe"),
+            "universe_counts": shortlist_payload.get("universe_counts"),
+            "sector_cap": shortlist_payload.get("sector_cap"),
+            "sector_distribution": shortlist_payload.get("sector_distribution"),
+            "dropped_by_sector_cap": shortlist_payload.get("dropped_by_sector_cap"),
             "nifty50_context": shortlist_payload.get("nifty50_context"),
             "nse_market_breadth": str(shortlist_payload.get("nse_market_breadth", ""))[:1000],
             "candidates": candidates,
@@ -266,6 +293,11 @@ def analyze_shortlist(
         "run_date": run_date,
         "mode": shortlist_payload.get("mode", "UNKNOWN"),
         "universe": shortlist_payload.get("universe", "NIFTY 200"),
+        "universe_counts": shortlist_payload.get("universe_counts"),
+        "sector_cap": shortlist_payload.get("sector_cap"),
+        "max_shortlist": shortlist_payload.get("max_shortlist"),
+        "dropped_by_sector_cap": shortlist_payload.get("dropped_by_sector_cap", 0),
+        "sector_distribution": shortlist_payload.get("sector_distribution", {}),
         "nifty50_context": shortlist_payload.get("nifty50_context", {}),
         "nse_market_breadth": shortlist_payload.get("nse_market_breadth", "Unavailable"),
         "market_regime_summary": ai_result.get("market_regime_summary", ""),
@@ -290,11 +322,12 @@ def analyze_shortlist(
         if merged_cards:
             df = pd.DataFrame(merged_cards)
             flat_cols = [
-                "symbol", "sector", "conviction_tier", "setup_type",
+                "symbol", "universe_tags", "sector_bucket", "sector",
+                "conviction_tier", "setup_type",
                 "combined_score", "technical_score", "fundamental_score",
                 "close", "entry_trigger", "stop_loss_price", "risk_pct",
                 "target_1_price", "target_2_price", "rsi14", "atr_pct",
-                "vol_ratio_20d", "deliv_ratio", "deliv_pct",
+                "avg_turnover_20d_cr", "vol_ratio_20d", "deliv_ratio", "deliv_pct",
                 "rs_1m_vs_nifty", "rs_3m_vs_nifty",
                 "rev_growth_yoy_pct", "eps_growth_yoy_pct", "roe_pct",
                 "action_verdict", "tradingview",
@@ -311,11 +344,13 @@ def main() -> None:
     in_path = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     report = analyze_shortlist(input_path=in_path, save_outputs=True)
     print(f"\nRisk Posture: {report['risk_posture']} | AI Status: {report['ai_status']} ({report['ai_model_used']})")
+    print(f"Universe: {report['universe']} | Sectors: {report.get('sector_distribution', {})}")
     print(f"Market Regime: {report['market_regime_summary']}")
     print(f"Scorecards: {report['count']}")
     for c in report["scorecards"][:5]:
         print(
-            f"  [{c['conviction_tier']}] {c['symbol']} | Combined {c['combined_score']} "
+            f"  [{c['conviction_tier']}] {c['symbol']} ({c.get('universe_tags', 'NSE')}) "
+            f"| {c.get('sector_bucket', c.get('sector'))} | Combined {c['combined_score']} "
             f"| Close {c.get('close')} | SL {c['stop_loss_price']} | T2 {c['target_2_price']} "
             f"| {c['action_verdict']}"
         )

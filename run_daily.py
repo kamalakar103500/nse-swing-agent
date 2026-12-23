@@ -1,13 +1,15 @@
 """
 Zero-Touch Daily Orchestrator
-Runs Step 1 (NSE EOD screener with auto RELAXED fallback) -> Step 2 (Gemini AI Analyst)
-and appends A_HIGH / B_WATCH signals to output/history_log.csv.
+Runs Step 1 (Nifty 500 + NSE F&O EOD screener with sector cap & auto RELAXED fallback)
+-> Step 2 (Gemini AI Analyst) -> idempotent append to output/history_log.csv.
+Logs per-step runtime to diagnose slow GitHub Actions runs.
 """
 
 from __future__ import annotations
 
 import csv
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -19,6 +21,7 @@ IST = ZoneInfo("Asia/Kolkata")
 OUTPUT_DIR = Path("output")
 HISTORY_CSV = OUTPUT_DIR / "history_log.csv"
 
+# Keep exact schema so existing history_log.csv rows stay aligned without migration
 HISTORY_FIELDS = [
     "run_date", "mode", "risk_posture", "symbol", "sector",
     "conviction_tier", "setup_type", "combined_score",
@@ -61,7 +64,7 @@ def append_history(report: dict) -> None:
                 "mode": report.get("mode", ""),
                 "risk_posture": report.get("risk_posture", ""),
                 "symbol": c.get("symbol", ""),
-                "sector": c.get("sector", ""),
+                "sector": c.get("sector_bucket") or c.get("sector", ""),
                 "conviction_tier": c.get("conviction_tier", ""),
                 "setup_type": c.get("setup_type", ""),
                 "combined_score": c.get("combined_score", ""),
@@ -101,15 +104,29 @@ def main() -> None:
         print(f"[Skip] Today is {now.strftime('%A')} (weekend). Use --force to run manually.")
         return
 
+    t_total = time.monotonic()
     print(f"=== Daily EOD Swing Agent Run | {now.strftime('%Y-%m-%d %H:%M IST')} ===")
+
+    t1 = time.monotonic()
     shortlist_payload = run_screener(
         mode="RELAXED" if relaxed else "STRICT",
         auto_fallback=not relaxed,
         save_outputs=True,
     )
+    print(
+        f"[Timing] Step 1 finished in {time.monotonic() - t1:.1f}s "
+        f"(universe={shortlist_payload.get('universe')}, count={shortlist_payload.get('count')})"
+    )
+
+    t2 = time.monotonic()
     report = analyze_shortlist(shortlist_payload=shortlist_payload, save_outputs=True)
+    print(
+        f"[Timing] Step 2 finished in {time.monotonic() - t2:.1f}s "
+        f"(ai_status={report.get('ai_status')}, model={report.get('ai_model_used')})"
+    )
+
     append_history(report)
-    print("=== Done ===")
+    print(f"=== Done | Total elapsed: {time.monotonic() - t_total:.1f}s ===")
 
 
 if __name__ == "__main__":
