@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-23T22:40:09+05:30",
+  "generated_at_ist": "2026-12-23T22:59:06+05:30",
   "run_date": "2026-12-23",
   "mode": "STRICT",
   "universe": "NIFTY 200",
@@ -9,10 +9,10 @@
     "ret_3m": 9.34
   },
   "nse_market_breadth": "{\"date\":\"2026-12-23\",\"total_stocks\":3765,\"advances\":1926,\"declines\":1706,\"unchanged\":133,\"ad_ratio\":1.13,\"total_volume\":5333022747}",
-  "market_regime_summary": "Automated rule-based ranking (GEMINI_API_KEY not configured). Scan mode: STRICT. Nifty 1M: -1.06%, 3M: 9.34%.",
+  "market_regime_summary": "Nifty 50 has consolidated over the past month (-1.06%) while maintaining strong medium-term gains (+9.34% over 3 months). Overall NSE market breadth is mildly positive with an advance-decline ratio of 1.13 (1,926 advances vs 1,706 declines). The regime calls for selective swing trading focused strictly on relative strength leaders with strong accumulation.",
   "risk_posture": "SELECTIVE",
-  "ai_status": "FALLBACK: GEMINI_API_KEY not configured",
-  "ai_model_used": "deterministic-fallback",
+  "ai_status": "OK",
+  "ai_model_used": "gemini-3.8-flash",
   "count": 1,
   "disclaimer": "Educational research output only -- not personalized financial advice.",
   "scorecards": [
@@ -61,20 +61,22 @@
       "nse_mcp_latest_eod_excerpt": ".0,\"volume\":1472338,\"totalTradedValue\":3.3817976317E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-22\"},{\"symbol\":\"COFORGE\",\"series\":\"EQ\",\"ltp\":2288.0,\"open\":2324.9,\"high\":2353.0,\"low\":2257.0,\"close\":2288.0,\"prevClose\":2309.7,\"volume\":2733871,\"totalTradedValue\":6.2524638037E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-23\"}],\"chunk_months\":1,\"next_end_date\":\"2026-11-22\"}",
       "conviction_tier": "B_WATCH",
       "setup_type": "Near-High Coil",
-      "technical_score": 64,
-      "fundamental_score": 80,
-      "combined_score": 70,
-      "entry_trigger": "Sustained move above PDH (2339.9) or close (2288.0)",
+      "technical_score": 68,
+      "fundamental_score": 75,
+      "combined_score": 71,
+      "entry_trigger": "Decisive daily close above PDH of 2339.90 with volume expansion",
       "stop_loss_price": 2181.96,
       "risk_pct": 4.63,
       "target_1_price": 2562.56,
       "target_2_price": 2745.6,
-      "upside_thesis": "Trading in Stage 2 uptrend with RSI 62.9, volume 0.66x avg, and delivery 1.69x avg. Relative strength vs Nifty: 1M 7.86%, 3M 16.79%.",
+      "upside_thesis": "COFORGE demonstrates robust relative strength versus Nifty (RS 1M +7.86%, RS 3M +16.79%) trading just 2.22% below its 20-day high with a delivery volume surge of 1.69x its 10-day average. Solid financial metrics, marked by 54.8% YoY revenue growth and low leverage (D/E 0.27), support upside follow-through once the multi-week resistance is cleared.",
       "key_risks": [
-        "Confirm live order book, earnings date & sector trend before entry"
+        "Overall 20-day traded volume ratio remains subdued at 0.66x despite the delivery spike.",
+        "Rich trailing P/E valuation at 44.9x exposes the stock to multiple contraction on market pullbacks.",
+        "Overhead supply exists near recent session high of 2353.00."
       ],
-      "corporate_action_note": "{\"symbol\":\"COFORGE\",\"from\":\"2021-12-23\",\"to\":\"2026-12-23\",\"count\":19,\"actions\":[{\"exDate\":\"2022-02-07\",\"actionType\":\"DIVIDEND\",\"purpose\":\"In",
-      "action_verdict": "Quantitative shortlist ready -- AI review unavailable, review chart manually"
+      "corporate_action_note": "Historical interim dividend track record; no immediate corporate action flags noted in recent extract.",
+      "action_verdict": "Wait for breakout confirmation and close above 2339.90 before entering."
     }
   ]
 }
