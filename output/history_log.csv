@@ -2,3 +2,6 @@ run_date,mode,risk_posture,symbol,sector,conviction_tier,setup_type,combined_sco
 2026-12-23,STRICT,SELECTIVE,COFORGE,Technology,B_WATCH,Near-High Coil,70,64,80,2288.0,2181.96,4.63,2562.56,2745.6,62.9,0.66,1.69,48.1,"Quantitative shortlist ready -- AI review unavailable, review chart manually"
 2026-12-23,STRICT,SELECTIVE,ACUTAAS,Healthcare,A_HIGH,20D Breakout,79,72,90,4525.0,4313.17,4.68,5068.0,5430.0,73.2,1.58,1.16,27.9,Review for breakout buy above PDH
 2026-12-23,STRICT,SELECTIVE,SYRMA,Capital Goods,B_WATCH,Near-High Coil,62,52,78,1698.0,1637.06,3.59,1901.76,2037.6,60.1,1.39,1.51,34.9,Review for breakout buy above PDH
+2026-12-24,RELAXED (AUTO-FALLBACK),SELECTIVE,AUROPHARMA,Healthcare,A_HIGH,Near-High Coil,76,75,78,1928.5,1865.28,3.28,2159.92,2314.2,59.8,0.97,1.32,58.2,Review for breakout buy above 1958.0 with stop at 1865.28.
+2026-12-24,RELAXED (AUTO-FALLBACK),SELECTIVE,AETHER,Chemicals,B_WATCH,Near-High Coil,71,78,60,2084.8,1973.41,5.34,2334.98,2501.76,70.3,1.82,1.74,34.7,Wait for breakout above 2105.0 or a mild pullback toward 2000.0 before entering.
+2026-12-24,RELAXED (AUTO-FALLBACK),SELECTIVE,GLAND,Healthcare,B_WATCH,EMA20 Pullback,69,64,76,3362.1,3225.57,4.06,3765.55,4034.52,53.0,1.23,1.37,61.5,Watch for a decisive push above 3373.5 before initiating swing exposure.
