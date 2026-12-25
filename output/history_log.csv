@@ -5,3 +5,6 @@ run_date,mode,risk_posture,symbol,sector,conviction_tier,setup_type,combined_sco
 2026-12-24,RELAXED (AUTO-FALLBACK),SELECTIVE,AUROPHARMA,Healthcare,A_HIGH,Near-High Coil,76,75,78,1928.5,1865.28,3.28,2159.92,2314.2,59.8,0.97,1.32,58.2,Review for breakout buy above 1958.0 with stop at 1865.28.
 2026-12-24,RELAXED (AUTO-FALLBACK),SELECTIVE,AETHER,Chemicals,B_WATCH,Near-High Coil,71,78,60,2084.8,1973.41,5.34,2334.98,2501.76,70.3,1.82,1.74,34.7,Wait for breakout above 2105.0 or a mild pullback toward 2000.0 before entering.
 2026-12-24,RELAXED (AUTO-FALLBACK),SELECTIVE,GLAND,Healthcare,B_WATCH,EMA20 Pullback,69,64,76,3362.1,3225.57,4.06,3765.55,4034.52,53.0,1.23,1.37,61.5,Watch for a decisive push above 3373.5 before initiating swing exposure.
+2026-12-25,RELAXED (AUTO-FALLBACK),SELECTIVE,AETHER,Chemicals,A_HIGH,Near-High Coil,75,80,68,2084.8,1973.41,5.34,2334.98,2501.76,70.3,1.82,1.74,34.7,Review for breakout buy above 2105.0 or pullback entry
+2026-12-25,RELAXED (AUTO-FALLBACK),SELECTIVE,AUROPHARMA,Healthcare,B_WATCH,EMA20 Support,68,62,78,1928.5,1865.28,3.28,2159.92,2314.2,59.8,0.97,1.32,58.2,Watch for breakout above 1958.0 PDH on higher volume
+2026-12-25,RELAXED (AUTO-FALLBACK),SELECTIVE,GLAND,Healthcare,B_WATCH,Delivery Surge,68,60,80,3362.1,3225.57,4.06,3765.55,4034.52,53.0,1.23,1.37,61.5,Wait for decisive move above 3373.5 PDH

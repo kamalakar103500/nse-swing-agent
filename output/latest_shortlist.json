@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2026-12-24T19:45:15+05:30",
-  "run_date": "2026-12-24",
+  "generated_at_ist": "2026-12-25T19:37:04+05:30",
+  "run_date": "2026-12-25",
   "mode": "RELAXED (AUTO-FALLBACK)",
   "universe": "NIFTY 500 + NSE F&O",
   "universe_counts": {
@@ -66,14 +66,14 @@
       "yahoo_sector": "Basic Materials",
       "industry": "Specialty Chemicals",
       "mcap_cr": 27678.0,
-      "trailing_pe": 111.1,
+      "trailing_pe": 115.0,
       "rev_growth_yoy_pct": 26.2,
       "eps_growth_yoy_pct": 25.6,
       "roe_pct": 10.1,
       "debt_to_equity": 0.26,
       "fundamental_flags": [],
-      "nse_corporate_actions": "{\"symbol\":\"AETHER\",\"from\":\"2021-12-24\",\"to\":\"2026-12-24\",\"count\":0,\"actions\":[]}",
-      "nse_mcp_latest_eod_excerpt": "1987.0,\"volume\":173415,\"totalTradedValue\":3.478110422E8,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-23\"},{\"symbol\":\"AETHER\",\"series\":\"EQ\",\"ltp\":2090.5,\"open\":2000.0,\"high\":2112.3,\"low\":1990.7,\"close\":2084.8,\"prevClose\":2014.5,\"volume\":713123,\"totalTradedValue\":1.4847891574E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-24\"}],\"chunk_months\":1,\"next_end_date\":\"2026-11-23\"}"
+      "nse_corporate_actions": "{\"symbol\":\"AETHER\",\"from\":\"2021-12-25\",\"to\":\"2026-12-25\",\"count\":0,\"actions\":[]}",
+      "nse_mcp_latest_eod_excerpt": "1987.0,\"volume\":173415,\"totalTradedValue\":3.478110422E8,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-23\"},{\"symbol\":\"AETHER\",\"series\":\"EQ\",\"ltp\":2090.5,\"open\":2000.0,\"high\":2112.3,\"low\":1990.7,\"close\":2084.8,\"prevClose\":2014.5,\"volume\":713123,\"totalTradedValue\":1.4847891574E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-24\"}],\"chunk_months\":1,\"next_end_date\":\"2026-11-24\"}"
     },
     {
       "symbol": "GLAND",
@@ -117,14 +117,14 @@
       "yahoo_sector": "Healthcare",
       "industry": "Drug Manufacturers - Specialty & Generic",
       "mcap_cr": 55480.0,
-      "trailing_pe": 44.9,
+      "trailing_pe": 44.0,
       "rev_growth_yoy_pct": 23.3,
       "eps_growth_yoy_pct": 58.0,
       "roe_pct": 12.2,
       "debt_to_equity": 0.02,
       "fundamental_flags": [],
-      "nse_corporate_actions": "{\"symbol\":\"GLAND\",\"from\":\"2021-12-24\",\"to\":\"2026-12-24\",\"count\":3,\"actions\":[{\"exDate\":\"2024-08-16\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Annual General Meeting/Dividend - Rs 20 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2025-08-14\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Dividend - Rs 18 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2026-08-11\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Dividend - Rs 20 Per Sh\",\"adjustmentFactor\":1.0}]}",
-      "nse_mcp_latest_eod_excerpt": ":3328.2,\"volume\":236686,\"totalTradedValue\":7.935339488E8,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-23\"},{\"symbol\":\"GLAND\",\"series\":\"EQ\",\"ltp\":3361.0,\"open\":3360.3,\"high\":3419.4,\"low\":3342.1,\"close\":3362.1,\"prevClose\":3355.4,\"volume\":322234,\"totalTradedValue\":1.0875860048E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-24\"}],\"chunk_months\":1,\"next_end_date\":\"2026-11-23\"}"
+      "nse_corporate_actions": "{\"symbol\":\"GLAND\",\"from\":\"2021-12-25\",\"to\":\"2026-12-25\",\"count\":3,\"actions\":[{\"exDate\":\"2024-08-16\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Annual General Meeting/Dividend - Rs 20 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2025-08-14\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Dividend - Rs 18 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2026-08-11\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Dividend - Rs 20 Per Sh\",\"adjustmentFactor\":1.0}]}",
+      "nse_mcp_latest_eod_excerpt": ":3328.2,\"volume\":236686,\"totalTradedValue\":7.935339488E8,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-23\"},{\"symbol\":\"GLAND\",\"series\":\"EQ\",\"ltp\":3361.0,\"open\":3360.3,\"high\":3419.4,\"low\":3342.1,\"close\":3362.1,\"prevClose\":3355.4,\"volume\":322234,\"totalTradedValue\":1.0875860048E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-24\"}],\"chunk_months\":1,\"next_end_date\":\"2026-11-24\"}"
     },
     {
       "symbol": "AUROPHARMA",
@@ -174,8 +174,8 @@
       "roe_pct": 10.7,
       "debt_to_equity": 0.22,
       "fundamental_flags": [],
-      "nse_corporate_actions": "{\"symbol\":\"AUROPHARMA\",\"from\":\"2021-12-24\",\"to\":\"2026-12-24\",\"count\":12,\"actions\":[{\"exDate\":\"2022-02-18\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Interim Dividend - Rs 1.50 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2022-06-06\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Interim Dividend - Rs 4.50 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2022-07-27\",\"actionType\":\"OTHER\",\"purpose\":\"Annual General Meeting\",\"adjustmentFactor\":1.0},{\"exDate\":\"2023-02-17\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Interim Dividend",
-      "nse_mcp_latest_eod_excerpt": "\"volume\":1279180,\"totalTradedValue\":2.4740788559E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-23\"},{\"symbol\":\"AUROPHARMA\",\"series\":\"EQ\",\"ltp\":1928.5,\"open\":1938.8,\"high\":1940.0,\"low\":1917.0,\"close\":1928.5,\"prevClose\":1938.0,\"volume\":1155151,\"totalTradedValue\":2.2257616777E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-24\"}],\"chunk_months\":1,\"next_end_date\":\"2026-11-23\"}"
+      "nse_corporate_actions": "{\"symbol\":\"AUROPHARMA\",\"from\":\"2021-12-25\",\"to\":\"2026-12-25\",\"count\":12,\"actions\":[{\"exDate\":\"2022-02-18\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Interim Dividend - Rs 1.50 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2022-06-06\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Interim Dividend - Rs 4.50 Per Share\",\"adjustmentFactor\":1.0},{\"exDate\":\"2022-07-27\",\"actionType\":\"OTHER\",\"purpose\":\"Annual General Meeting\",\"adjustmentFactor\":1.0},{\"exDate\":\"2023-02-17\",\"actionType\":\"DIVIDEND\",\"purpose\":\"Interim Dividend",
+      "nse_mcp_latest_eod_excerpt": "\"volume\":1279180,\"totalTradedValue\":2.4740788559E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-23\"},{\"symbol\":\"AUROPHARMA\",\"series\":\"EQ\",\"ltp\":1928.5,\"open\":1938.8,\"high\":1940.0,\"low\":1917.0,\"close\":1928.5,\"prevClose\":1938.0,\"volume\":1155151,\"totalTradedValue\":2.2257616777E9,\"ch52WeekHigh\":0.0,\"ch52WeekLow\":0.0,\"mktType\":\"N\",\"deliveryQty\":0,\"date\":\"2026-12-24\"}],\"chunk_months\":1,\"next_end_date\":\"2026-11-24\"}"
     }
   ]
 }
